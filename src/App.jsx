@@ -1,50 +1,20 @@
-import { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import UserProfile from "./UserProfile";
+import MovieSearch from "./MovieSearch";
 
-function UserProfile() {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [count, setCount] = useState(0);
-  const [items, setItems] = useState(["apple", "banana"]);
-
-  useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users/1")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch user");
-        return res.json();
-      })
-      .then((data) => {
-        setUser(data);
-      })
-      .catch((err) => setError(err))
-      .finally(() => setLoading(false));
-  }, []);
-
-  const addItem = () => {
-    setItems([...items, "orange"]);
-  };
-
-  const increment = () => {
-    setCount((prev) => prev + 1);
-    setCount((prev) => prev + 1);
-  };
-
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
-
+function App() {
   return (
-    <div>
-      <h1>{user?.name}</h1>
-      <p>Count: {count}</p>
-      <button onClick={increment}>+2</button>
-      <button onClick={addItem}>Add Fruit</button>
-      <ul>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Profile</Link> | <Link to="/movies">Movies</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<UserProfile />} />
+        <Route path="/movies" element={<MovieSearch />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
-export default UserProfile;
+export default App;
